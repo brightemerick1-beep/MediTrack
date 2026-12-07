@@ -1,0 +1,112 @@
+You are now connected to database "meditrack" as user "postgres".
+ patient_id 
+------------
+         30
+(1 row)
+
+INSERT 0 1
+ patient_id | first_name | last_name | age |      district      
+------------+------------+-----------+-----+--------------------
+         10 | Abu        | Bakarr    |  21 | Kenema
+          3 | Fatmata    | Bangura   |   8 | Western Area Urban
+         12 | Musa       | Barrie    |  55 | Kono
+         23 | Haja       | Barrie    |  71 | Moyamba
+         17 | Neneh      | Cole      |  32 | Western Area Urban
+          4 | Alhaji     | Conteh    |  67 | Bo
+         22 | Samuel     | Cummings  |  46 | Western Area Urban
+         20 | Lansana    | Dauda     |  64 | Kailahun
+         25 | Josephine  | Davies    |  34 | Western Area Urban
+         15 | Salamatu   | Dumbuya   |  11 | Western Area Urban
+(10 rows)
+
+ patient_id |    full_name     | age |    phone     |      district      
+------------+------------------+-----+--------------+--------------------
+          9 | Isatu Mansaray   |  36 | +23234410009 | Port Loko
+         21 | Rugiatu Mansaray |  28 | +23246410021 | Bonthe
+         30 | Sheku Mansaray   |  30 | +23276555111 | Western Area Urban
+(3 rows)
+
+ visit_date |   doctor   |                 diagnosis                  |            medication             |  dosage  |  frequency  
+------------+------------+--------------------------------------------+-----------------------------------+----------+-------------
+ 2026-10-17 | Dr. Kamara | Plasmodium falciparum malaria, unspecified | Artemether/Lumefantrine 20/120 mg | 1 tablet | Twice daily
+ 2026-11-25 | Dr. Kamara | Plasmodium falciparum malaria, unspecified |                                   |          | 
+(2 rows)
+
+    scheduled_at     |   patient_name   |    doctor_name     |       department       |             reason              
+---------------------+------------------+--------------------+------------------------+---------------------------------
+ 2026-12-02 09:00:00 | Fatmata Bangura  | Dr. Fatmata Kamara | Paediatrics            | Review after diarrhoea
+ 2026-12-03 10:00:00 | Mariama Turay    | Dr. Isatu Conteh   | Maternity & Obstetrics | Antenatal visit
+ 2026-12-03 11:00:00 | Sorie Koroma     | Dr. Abdul Bangura  | Internal Medicine      | Blood pressure follow-up
+ 2026-12-04 09:30:00 | Musa Barrie      | Dr. Aminata Turay  | Infectious Diseases    | TB treatment month three review
+ 2026-12-05 10:30:00 | Yusuf Samura     | Dr. Abdul Bangura  | Internal Medicine      | Diabetes review
+ 2026-12-06 08:30:00 | Memunatu Sankoh  | Dr. Mohamed Sesay  | Outpatient (OPD)       | Anaemia review
+ 2026-12-07 14:00:00 | Tamba Lahai      | Dr. Fatmata Kamara | Paediatrics            | Follow-up
+ 2026-12-08 09:00:00 | Josephine Davies | Dr. Isatu Conteh   | Maternity & Obstetrics | Antenatal visit
+ 2026-12-09 15:30:00 | Ibrahim Kamara   | Dr. Ibrahim Jalloh | Outpatient (OPD)       | Cough review
+ 2026-12-10 11:00:00 | Emmanuel Thomas  | Dr. Mohamed Sesay  | Outpatient (OPD)       | Gastritis follow-up
+(10 rows)
+
+      district      | patients 
+--------------------+----------
+ Western Area Urban |       10
+ Western Area Rural |        3
+ Tonkolili          |        2
+ Bo                 |        1
+ Bombali            |        1
+ Bonthe             |        1
+ Kailahun           |        1
+ Kambia             |        1
+ Kenema             |        1
+ Koinadugu          |        1
+ Kono               |        1
+ Moyamba            |        1
+ Port Loko          |        1
+ Pujehun            |        1
+ Falaba             |        0
+ Karene             |        0
+(16 rows)
+
+             name             | units_prescribed | times_prescribed 
+------------------------------+------------------+------------------
+ Isoniazid/Rifampicin         |              360 |                2
+ Amlodipine                   |              150 |                4
+ Metformin                    |              120 |                2
+ Ferrous sulfate + Folic acid |              120 |                3
+ Artemether/Lumefantrine      |               78 |                4
+(5 rows)
+
+ patient_id | first_name | last_name 
+------------+------------+-----------
+         30 | Sheku      | Mansaray
+(1 row)
+
+   doctor    | total | completion_pct 
+-------------+-------+----------------
+ Dr. Koroma  |     1 |          100.0
+ Dr. Jalloh  |     4 |           75.0
+ Dr. Turay   |     4 |           75.0
+ Dr. Conteh  |     7 |           71.4
+ Dr. Kamara  |     7 |           71.4
+ Dr. Bangura |     9 |           66.7
+ Dr. Sesay   |     8 |           62.5
+(7 rows)
+
+ first_name | last_name | age |                   diagnosis                    
+------------+-----------+-----+------------------------------------------------
+ Alhaji     | Conteh    |  67 | Type 2 diabetes mellitus without complications
+ Haja       | Barrie    |  71 | Essential (primary) hypertension
+ Yusuf      | Samura    |  77 | Essential (primary) hypertension
+(3 rows)
+
+  month  | visits 
+---------+--------
+ 2026-10 |     15
+ 2026-11 |     13
+(2 rows)
+
+ first_name | last_name | age | last_diagnosis | seen_on 
+------------+-----------+-----+----------------+---------
+(0 rows)
+
+UPDATE 1
+DELETE 1

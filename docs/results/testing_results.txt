@@ -1,0 +1,118 @@
+You are now connected to database "meditrack" as user "postgres".
+Output format is aligned.
+--- 1. Structure ---
+    object    | total 
+--------------+-------
+ tables       |    14
+ views        |     8
+ indexes      |    37
+ triggers     |     7
+ foreign keys |    12
+(5 rows)
+
+--- 2. Row counts ---
+       tbl       | count 
+-----------------+-------
+ patients        |    25
+ doctors         |     8
+ appointments    |    40
+ medical_records |    28
+ prescriptions   |    24
+ medications     |    13
+(6 rows)
+
+--- 3. Constraint and rule tests ---
+ id |                          test                           |                                                               outcome                                                               
+----+---------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------
+  1 | Invalid gender rejected                                 | PASS -> new row for relation "patients" violates check constraint "chk_patient_gender"
+  2 | Future birth date rejected                              | PASS -> new row for relation "patients" violates check constraint "chk_patient_dob"
+  3 | Bad blood group rejected                                | PASS -> new row for relation "patients" violates check constraint "chk_patient_blood"
+  4 | Duplicate patient rejected                              | PASS -> duplicate key value violates unique constraint "uq_patient_identity"
+  5 | Foreign key: unknown patient rejected                   | PASS -> insert or update on table "appointments" violates foreign key constraint "appointments_patient_id_fkey"
+  6 | Double-booked doctor slot rejected                      | PASS -> duplicate key value violates unique constraint "uq_doctor_slot"
+  7 | Scheduled appointment in the past rejected (trigger)    | PASS -> A Scheduled appointment cannot be in the past (2026-11-29 18:37:30.327164).
+  8 | Inactive doctor cannot take bookings (trigger)          | PASS -> Doctor 8 is not active and cannot take new appointments.
+  9 | Record on a Scheduled appointment rejected (trigger)    | PASS -> Medical records can only be added to Completed appointments (appointment 32 is Scheduled).
+ 10 | Prescription beyond stock rejected (trigger)            | PASS -> Insufficient stock for Cotrimoxazole: 40 in stock, 500 requested
+ 11 | Negative stock rejected                                 | PASS -> new row for relation "medications" violates check constraint "chk_stock"
+ 12 | Booking function: past time rejected                    | PASS -> Appointments must be booked for a future time
+ 13 | Booking function: clash within 30 minutes rejected      | PASS -> Doctor 2 already has an appointment within 30 minutes of 2026-12-02 09:10:00
+ 14 | Cannot delete a patient who has appointments (RESTRICT) | PASS -> update or delete on table "patients" violates foreign key constraint "appointments_patient_id_fkey" on table "appointments"
+(14 rows)
+
+ passed | failed 
+--------+--------
+     14 |      0
+(1 row)
+
+--- 4. Trigger behaviour: stock deduction, restore and audit ---
+BEGIN
+ stock_before 
+--------------
+         2500
+(1 row)
+
+INSERT 0 1
+ stock_after_prescribing 
+-------------------------
+                    2490
+(1 row)
+
+DELETE 1
+ stock_after_removing 
+----------------------
+                 2500
+(1 row)
+
+ROLLBACK
+BEGIN
+UPDATE 1
+ table_name | operation | row_id |  old_phone   |  new_phone   
+------------+-----------+--------+--------------+--------------
+ patients   | UPDATE    |      2 | +23277410002 | +23276000000
+(1 row)
+
+ROLLBACK
+--- 5. Functions ---
+ age_of_someone_born_2000 
+--------------------------
+                       26
+(1 row)
+
+ patient_id |   full_name    | age |    phone     | district  
+------------+----------------+-----+--------------+-----------
+          6 | Ibrahim Kamara |  48 | +23230410006 | Tonkolili
+(1 row)
+
+ medication_id |     name      |  form  | strength | stock_qty | reorder_level | shortfall 
+---------------+---------------+--------+----------+-----------+---------------+-----------
+            12 | Cotrimoxazole | Tablet | 480 mg   |        40 |           100 |        60
+(1 row)
+
+ doctor_id |    doctor_name     |        specialty         | completed_visits | upcoming_visits | missed_visits 
+-----------+--------------------+--------------------------+------------------+-----------------+---------------
+         1 | Dr. Mohamed Sesay  | General Practice         |                5 |               2 |             1
+         2 | Dr. Fatmata Kamara | Paediatrics              |                5 |               2 |             0
+         3 | Dr. Isatu Conteh   | Obstetrics & Gynaecology |                5 |               2 |             0
+         4 | Dr. Abdul Bangura  | Internal Medicine        |                6 |               2 |             1
+         5 | Dr. Joseph Koroma  | General Surgery          |                1 |               0 |             0
+         6 | Dr. Aminata Turay  | Infectious Diseases      |                3 |               1 |             0
+         7 | Dr. Ibrahim Jalloh | General Practice         |                3 |               1 |             0
+         8 | Dr. Mariatu Bah    | Paediatrics              |                0 |               0 |             0
+(8 rows)
+
+--- 6. Index usage (EXPLAIN) ---
+SET
+                        QUERY PLAN                         
+-----------------------------------------------------------
+ Index Scan using idx_patients_last_name_lower on patients
+   Index Cond: (lower((last_name)::text) = 'kamara'::text)
+(2 rows)
+
+                         QUERY PLAN                          
+-------------------------------------------------------------
+ Index Scan using idx_appointments_scheduled on appointments
+   Index Cond: (scheduled_at > now())
+(2 rows)
+
+RESET
