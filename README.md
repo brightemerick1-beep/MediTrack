@@ -17,7 +17,7 @@ A desktop hospital management system for clinics in Sierra Leone, built with **P
 
 A clinic needs to know who its patients are, which doctor sees them and when, what was diagnosed, what was prescribed, and whether the pharmacy still has the drug. MediTrack covers that in seven screens:
 
-| Screen | What you can do |
+| Screen | What you can do | 
 |---|---|
 | **Dashboard** | Key figures (patients, upcoming visits, active doctors, stock alerts), weekly visits chart, appointments by status, next appointments, stock alerts, top diagnoses, recent activity |
 | **Patients** | Search, register, edit, delete, open a profile with full clinical history, book an appointment |
